@@ -1,0 +1,30 @@
+# TryHackMe: Cold Boot
+
+📌 **Room:** [Cold Boot](https://tryhackme.com/room/insideacomputerQwe)
+🟢 **Difficulty:** Easy
+⏱️ **Time:** ~60 min
+
+## Overview
+This room covers the basic components of a computer system. It walks through assembling a computer stage by stage and understanding the role of each component.
+
+## Topics Covered
+- CPU (Central Processing Unit)
+- RAM
+- SSD
+- GPU (Graphics Processing Unit)
+- PSU (Power Supply Unit)
+- Network Adapter
+- I/O Panel
+- Motherboard (MOBO)
+
+## Learnings
+- Primary function of the GPU: ...
+- What the PSU does: ...
+- What happens if the CPU is missing: ...
+- Role of the motherboard: ...
+
+## Notes
+...these room is best where i learn which parts are have there place .
+
+## Status
+✅ Completed
