@@ -1,7 +1,7 @@
 # Linux Journal Logs: Day 1 Lessons
 
 **Focus:** Linux user identity, groups, and reading systemd journal logs
-**Environment:** Kali Linux in VirtualBox (lab only, personal data removed)
+**Environment:** Kali Linux in VirtualBox
 
 ---
 
@@ -12,7 +12,7 @@
 | `whoami` | Shows the current username | Confirms which account is logged in |
 | `id` | Shows UID, GID and group memberships | Privilege-related groups |
 
-**Key groups observed:**
+**Key groups:**
 - `adm` (GID 4): read access to system logs. Important for log analysis.
 - `sudo` (GID 27): allows running commands as root with `sudo`.
 
@@ -24,36 +24,35 @@
 
 - `/var/log/` holds most log files and folders.
 - On this system, `auth.log` did not exist. Logs are stored in the **systemd journal** (`/var/log/journal/`).
-- `/var/log/journal/` contains a folder named after the machine ID. Machine IDs are not shared in this write-up.
-- The `dpkg.log` file records software installation and removal, which helps answer "what changed on this system?"
+- `dpkg.log` records software installation and removal, which helps answer "what changed on this system?"
 
 ---
 
 ## 3. Reading the journal
 
 ```bash
-sudo journalctl -n 10 --no-pager     # last 10 entries, printed without a pager
-sudo journalctl _COMM=sudo --no-pager   # entries from the sudo command
+sudo journalctl -n 10 --no-pager          # last 10 entries, printed without a pager
+sudo journalctl _COMM=sudo --no-pager     # entries from the sudo command
 ```
 
-**Sudo audit entries** show:
-- The user who ran the command (`knew`, shown as `analyst` here)
+**Sudo audit entries show:**
+- The user who ran the command
 - The terminal (TTY) and working directory
 - The target user (`USER=root`)
 - Session open and close events
 
 ---
 
-## 4. Log analysis example (sanitized)
+## 4. Log analysis example
 
 **Sample log line:**
 ```
 Dec 29 17:56:55 kali gnome-keyring-daemon[970]: unable to initialize slot; master password may be incorrect
 ```
 
-**Analysis:**
+**Field breakdown:**
 - **Timestamp:** when the event happened
-- **Host:** `kali`, the machine that logged it
+- **Host:** the machine that logged it
 - **Process:** `gnome-keyring-daemon`, the GNOME password store
 - **PID:** `970`, the process ID
 - **Message:** keyring unlock failed, most likely due to a wrong keyring password
